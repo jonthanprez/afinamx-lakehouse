@@ -3,7 +3,7 @@ name = "afinamx-lakehouse"
 version = "0.1.0"
 description = "Modern Data Lakehouse with Medallion Architecture for multiple revenue streams"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     # Transformation & SQL Engines
     "dbt-core>=1.10.0,<1.13.0",
@@ -34,14 +34,14 @@ dev = [
 
 [tool.ruff]
 line-length = 88
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "B", "UP"]
 ignore = []
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.12"
 warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true

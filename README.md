@@ -29,7 +29,7 @@ Architecture Decision Records:
 
 ### Prerequisites
 - **Docker** & **Docker Compose** (allocate at least 6–8 GB of RAM to run Airflow 3, PostgreSQL, MinIO, and local Spark sessions smoothly).
-- **`uv`** installed on the host.
+- **Python 3.12+** and **`uv`** installed on the host.
 
 ### 1. Set up Python environment & variables
 ```bash
@@ -66,6 +66,8 @@ make ci           # Run lint + check-types + security + test
 make clean        # Remove local virtual environment and caches
 ```
 
+**CI/CD & Branch Workflow:** Work on feature branches and open Pull Requests against `main`. Run `make ci && docker compose config --quiet` before pushing; GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) automatically runs the same checks (`uv sync --frozen`, `make ci`, and Compose validation) on every PR and on merges to `main`.
+
 ---
 
 ## Layer Index
@@ -75,6 +77,7 @@ This README serves as the central hub. As each layer is implemented, its detaile
 | Layer / Module | Responsibility | Documentation | Status |
 | :--- | :--- | :--- | :--- |
 | **Docker Runtime** | Local stack: Airflow 3, PostgreSQL 17, MinIO, OpenJDK 17, Iceberg/S3A JARs | [docker/](docker/) · [docker-compose.yml](docker-compose.yml) | Active |
+| **CI/CD** | Automated quality gates (`ruff`, `mypy`, `bandit`, `pip-audit`, `pytest`) and Compose validation | [.github/workflows/ci.yml](.github/workflows/ci.yml) | Active |
 | **Ingest & Simulators** | Data contracts, WooCommerce simulator (FastAPI + Faker), Bronze ingestion | `src/README.md` *(pending)* | Planned |
 | **Transformation** | PySpark + Iceberg jobs (Bronze → Silver) and `dbt` models (Silver → Gold) | `transformation/README.md` *(pending)* | Planned |
 | **Orchestration** | Apache Airflow 3 DAGs | `orchestration/README.md` *(pending)* | Planned |

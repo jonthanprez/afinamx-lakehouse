@@ -10,15 +10,15 @@ dependencies = [
     "dbt-spark[session]>=1.11.0,<1.12.0",
     "dbt-snowflake>=1.10.0,<1.13.0",
     "pyspark>=3.5.0,<3.6.0",
-
     # WooCommerce API Simulation
     "fastapi>=0.115.0",
     "uvicorn>=0.32.0",
     "faker>=30.0.0",
-
     # Storage & AWS Utilities
     "boto3>=1.35.0",
     "pyarrow>=17.0.0",
+    "pydantic>=2.9,<3.0",
+    "pydantic-settings>=2.6,<3.0",
 ]
 
 [dependency-groups]

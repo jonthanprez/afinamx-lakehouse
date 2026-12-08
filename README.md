@@ -22,6 +22,7 @@ flowchart LR
 Architecture Decision Records:
 - [ADR-001: Deterministic Dependency Management and Quality Tooling (`uv`, `ruff`, `mypy`, `bandit`)](docs/adr/001-dependency-management-and-tooling.md)
 - [ADR-002: Hybrid Storage (MinIO/S3) and Isolated Spark + Iceberg + dbt Runtime](docs/adr/002-hybrid-storage-and-isolated-runtime.md)
+- [ADR-003: WooCommerce Source — Stateful Simulator, Shared Contracts, and Per-Component Configuration](docs/adr/003-woocommerce-source-simulation-and-ingestion.md)
 
 ---
 
